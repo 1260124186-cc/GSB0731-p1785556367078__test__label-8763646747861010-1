@@ -1,0 +1,88 @@
+<!--pages/login/login.wxml-->
+<view class="login-container">
+  <!-- 背景装饰 -->
+  <view class="bg-decoration">
+    <view class="circle circle-1"></view>
+    <view class="circle circle-2"></view>
+    <view class="circle circle-3"></view>
+  </view>
+  
+  <!-- Logo 区域 -->
+  <view class="logo-section">
+    <view class="logo-wrapper">
+      <image class="logo" src="/images/logo.png" mode="aspectFit"></image>
+    </view>
+    <text class="app-name">设计考研题库</text>
+    <text class="app-slogan">助力设计学子，圆梦理想院校</text>
+  </view>
+
+  <!-- 功能介绍 -->
+  <view class="features-section">
+    <view class="feature-item">
+      <view class="feature-icon">
+        <text class="iconfont">📚</text>
+      </view>
+      <view class="feature-text">
+        <text class="feature-title">三大经典教材</text>
+        <text class="feature-desc">王受之、田自秉、余强</text>
+      </view>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon">
+        <text class="iconfont">📝</text>
+      </view>
+      <view class="feature-text">
+        <text class="feature-title">海量真题题库</text>
+        <text class="feature-desc">名词解释、简答、论述</text>
+      </view>
+    </view>
+    <view class="feature-item">
+      <view class="feature-icon">
+        <text class="iconfont">🎯</text>
+      </view>
+      <view class="feature-text">
+        <text class="feature-title">高效备考</text>
+        <text class="feature-desc">收藏、搜索、统计</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 登录按钮区域 -->
+  <view class="login-section">
+    <!-- 微信登录按钮 -->
+    <button 
+      class="login-btn wechat-btn" 
+      bindtap="handleLogin"
+      loading="{{isLoading}}"
+      disabled="{{isLoading}}"
+    >
+      <image wx:if="{{!isLoading}}" class="wechat-icon" src="/images/icon-wechat.png" mode="aspectFit"></image>
+      <text>微信一键登录</text>
+    </button>
+
+    <!-- 游客登录 -->
+    <view class="guest-login" bindtap="handleGuestLogin">
+      <text>暂不登录，先看看</text>
+    </view>
+
+    <!-- 用户协议 -->
+    <view class="agreement-section">
+      <view class="checkbox-wrapper" bindtap="toggleAgreement">
+        <view class="checkbox {{agreed ? 'checked' : ''}}">
+          <text wx:if="{{agreed}}">✓</text>
+        </view>
+      </view>
+      <view class="agreement-text">
+        <text>我已阅读并同意</text>
+        <text class="link" bindtap="viewUserAgreement">《用户协议》</text>
+        <text>和</text>
+        <text class="link" bindtap="viewPrivacyPolicy">《隐私政策》</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部版权 -->
+  <view class="footer">
+    <text class="copyright">© 2024 设计考研题库</text>
+  </view>
+</view>

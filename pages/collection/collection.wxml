@@ -1,0 +1,109 @@
+<!--pages/collection/collection.wxml-->
+<view class="container">
+  <!-- 未登录提示 -->
+  <view class="login-prompt" wx:if="{{!isLoggedIn}}">
+    <view class="prompt-icon">🔐</view>
+    <view class="prompt-title">登录后查看收藏</view>
+    <view class="prompt-desc">登录后可收藏题目，随时查看重点内容</view>
+    <view class="prompt-btn" bindtap="handleLogin">立即登录</view>
+  </view>
+
+  <!-- 已登录内容 -->
+  <block wx:if="{{isLoggedIn}}">
+  <!-- 顶部统计 -->
+  <view class="stats-bar">
+    <text class="stats-text">共收藏 {{collections.length}} 道题</text>
+    <text class="clear-btn" bindtap="clearAllCollections" wx:if="{{collections.length > 0}}">清空</text>
+  </view>
+
+  <!-- 筛选条件 -->
+  <view class="filter-section" wx:if="{{collections.length > 0}}">
+    <scroll-view class="filter-scroll" scroll-x>
+      <view class="filter-row">
+        <view 
+          class="filter-tag {{currentBookFilter === item.id ? 'active' : ''}}"
+          wx:for="{{bookFilters}}"
+          wx:key="id"
+          bindtap="switchBookFilter"
+          data-filter="{{item.id}}"
+        >
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+    <scroll-view class="filter-scroll" scroll-x>
+      <view class="filter-row">
+        <view 
+          class="filter-tag {{currentTypeFilter === item.id ? 'active' : ''}}"
+          wx:for="{{typeFilters}}"
+          wx:key="id"
+          bindtap="switchTypeFilter"
+          data-filter="{{item.id}}"
+        >
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{isLoading}}">
+    <text>加载中...</text>
+  </view>
+
+  <!-- 收藏列表 -->
+  <view class="collection-list" wx:if="{{!isLoading && filteredCollections.length > 0}}">
+    <view 
+      class="collection-card"
+      wx:for="{{filteredCollections}}"
+      wx:key="id"
+    >
+      <view class="card-content" bindtap="navigateToDetail" data-id="{{item.id}}">
+        <view class="card-header">
+          <view class="card-tags">
+            <view class="tag type-tag">
+              <text wx:if="{{item.type === 'noun'}}">名词解释</text>
+              <text wx:elif="{{item.type === 'short'}}">简答题</text>
+              <text wx:else>论述题</text>
+            </view>
+            <view class="tag book-tag">
+              <text>{{item.bookTitle}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="card-question">
+          <text>{{item.question}}</text>
+        </view>
+        <view class="card-keywords" wx:if="{{item.keywords.length > 0}}">
+          <text class="keyword" wx:for="{{item.keywords}}" wx:for-item="kw" wx:key="*this">{{kw}}</text>
+        </view>
+      </view>
+      <view class="card-actions">
+        <view class="action-btn remove" catchtap="removeCollection" data-id="{{item.id}}">
+          <text>取消收藏</text>
+        </view>
+        <view class="action-btn detail" catchtap="navigateToDetail" data-id="{{item.id}}">
+          <text>查看详情</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 筛选后无结果 -->
+  <view class="empty-state" wx:if="{{!isLoading && collections.length > 0 && filteredCollections.length === 0}}">
+    <text class="empty-icon">🔍</text>
+    <text class="empty-text">没有符合条件的题目</text>
+    <text class="empty-hint">试试其他筛选条件</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{!isLoading && collections.length === 0}}">
+    <text class="empty-icon">⭐</text>
+    <text class="empty-text">收藏夹为空</text>
+    <text class="empty-hint">学习时点击收藏按钮，重点题目会显示在这里</text>
+    <navigator class="go-study-btn" url="/pages/index/index" open-type="switchTab">
+      <text>去学习</text>
+    </navigator>
+  </view>
+  </block>
+</view>

@@ -1,0 +1,90 @@
+<!--pages/bookDetail/bookDetail.wxml-->
+<view class="container">
+  <!-- 书籍信息头部 -->
+  <view class="book-header" style="background: linear-gradient(135deg, {{bookInfo.color}} 0%, {{bookInfo.color}}CC 100%);">
+    <view class="book-main-info">
+      <text class="book-title">《{{bookInfo.title}}》</text>
+      <text class="book-author">{{bookInfo.author}} {{bookInfo.year ? '著 (' + bookInfo.year + ')' : '著'}}</text>
+      <text class="book-desc">{{bookInfo.description}}</text>
+    </view>
+    
+    <!-- 学习进度 -->
+    <view class="progress-section">
+      <view class="progress-info">
+        <text class="progress-label">学习进度</text>
+        <text class="progress-value">{{studyProgress}}%</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{studyProgress}}%;"></view>
+      </view>
+      <text class="progress-detail">已学习 {{viewedCount}} / {{typeStats.noun + typeStats.short + typeStats.essay}} 道</text>
+    </view>
+  </view>
+
+  <!-- 题型分类 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">题型分类</text>
+      <text class="section-subtitle">选择题型开始练习</text>
+    </view>
+
+    <view class="type-cards">
+      <view 
+        class="type-card" 
+        wx:for="{{questionTypes}}" 
+        wx:key="id"
+        bindtap="navigateToQuestionList"
+        data-type="{{item.id}}"
+      >
+        <view class="type-icon" style="background: {{item.color}};">
+          <text>{{item.icon}}</text>
+        </view>
+        <view class="type-info">
+          <text class="type-name">{{item.name}}</text>
+          <text class="type-desc">{{item.desc}}</text>
+        </view>
+        <view class="type-count">
+          <text class="count-number">{{item.count}}</text>
+          <text class="count-unit">道</text>
+        </view>
+        <view class="type-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 章节目录 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">章节目录</text>
+      <text class="section-subtitle">按章节复习更系统</text>
+    </view>
+
+    <view class="chapter-list">
+      <view 
+        class="chapter-item" 
+        wx:for="{{chapters}}" 
+        wx:key="chapter"
+        bindtap="navigateToChapter"
+        data-chapter="{{item.chapter}}"
+      >
+        <view class="chapter-number">第{{item.chapter}}章</view>
+        <view class="chapter-info">
+          <text class="chapter-name">{{item.chapterName}}</text>
+          <text class="chapter-count">{{item.count}} 道题</text>
+        </view>
+        <view class="chapter-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快速入口 -->
+  <view class="quick-actions">
+    <view class="action-btn random" bindtap="startRandomStudy">
+      <text class="action-icon">🎲</text>
+      <text class="action-text">随机练习</text>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>

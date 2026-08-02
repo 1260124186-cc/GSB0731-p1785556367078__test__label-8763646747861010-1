@@ -1,0 +1,282 @@
+/* pages/bookDetail/bookDetail.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #F8F9FA;
+  padding-bottom: 140rpx;
+}
+
+/* 书籍头部信息 */
+.book-header {
+  padding: 40rpx 30rpx;
+  color: #ffffff;
+}
+
+.book-main-info {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 30rpx;
+}
+
+.book-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+}
+
+.book-author {
+  font-size: 28rpx;
+  opacity: 0.9;
+  margin-bottom: 16rpx;
+}
+
+.book-desc {
+  font-size: 26rpx;
+  opacity: 0.8;
+  line-height: 1.5;
+}
+
+/* 学习进度 */
+.progress-section {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.progress-label {
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+.progress-value {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.progress-bar {
+  height: 12rpx;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 6rpx;
+  overflow: hidden;
+  margin-bottom: 12rpx;
+}
+
+.progress-fill {
+  height: 100%;
+  background: #ffffff;
+  border-radius: 6rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-detail {
+  font-size: 24rpx;
+  opacity: 0.8;
+}
+
+/* 区块样式 */
+.section {
+  padding: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 6rpx;
+}
+
+.section-subtitle {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* 题型卡片 */
+.type-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.type-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s;
+}
+
+.type-card:active {
+  transform: scale(0.98);
+}
+
+.type-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 20rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 24rpx;
+}
+
+.type-icon text {
+  font-size: 40rpx;
+}
+
+.type-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.type-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 6rpx;
+}
+
+.type-desc {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.type-count {
+  display: flex;
+  align-items: baseline;
+  margin-right: 16rpx;
+}
+
+.count-number {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #1E3A5F;
+}
+
+.count-unit {
+  font-size: 24rpx;
+  color: #999999;
+  margin-left: 4rpx;
+}
+
+.type-arrow {
+  font-size: 36rpx;
+  color: #CCCCCC;
+}
+
+/* 章节列表 */
+.chapter-list {
+  background: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.chapter-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 30rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  transition: background-color 0.2s;
+}
+
+.chapter-item:last-child {
+  border-bottom: none;
+}
+
+.chapter-item:active {
+  background-color: #F8F9FA;
+}
+
+.chapter-number {
+  width: 100rpx;
+  height: 50rpx;
+  background: linear-gradient(135deg, #1E3A5F 0%, #2C5282 100%);
+  color: #ffffff;
+  font-size: 22rpx;
+  border-radius: 25rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 20rpx;
+}
+
+.chapter-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.chapter-name {
+  font-size: 30rpx;
+  color: #333333;
+  margin-bottom: 6rpx;
+}
+
+.chapter-count {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.chapter-arrow {
+  font-size: 36rpx;
+  color: #CCCCCC;
+}
+
+/* 快速操作 */
+.quick-actions {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #ffffff;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.06);
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: 500;
+  transition: transform 0.2s;
+}
+
+.action-btn:active {
+  transform: scale(0.98);
+}
+
+.action-btn.random {
+  background: linear-gradient(135deg, #F5A623 0%, #FF8C00 100%);
+  color: #ffffff;
+}
+
+.action-icon {
+  margin-right: 12rpx;
+  font-size: 36rpx;
+}
+
+.action-text {
+  font-size: 30rpx;
+}

@@ -1,0 +1,107 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="user-info" wx:if="{{isLoggedIn && userInfo}}">
+      <image class="avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-detail">
+        <text class="nickname">{{userInfo.nickName || '设计考研人'}}</text>
+        <text class="user-tag">{{userInfo.isGuest ? '游客模式' : '已登录'}}</text>
+      </view>
+    </view>
+    <view class="user-info" wx:else bindtap="handleLogin">
+      <view class="avatar-placeholder">
+        <text>👤</text>
+      </view>
+      <view class="user-detail">
+        <text class="nickname">点击登录</text>
+        <text class="user-tag">登录后同步学习进度</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 学习统计 -->
+  <view class="stats-card">
+    <view class="stats-title">
+      <text>学习统计</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stats-item">
+        <text class="stats-number">{{studyStats.completedQuestions}}</text>
+        <text class="stats-label">已学习</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-number">{{studyStats.collectedCount}}</text>
+        <text class="stats-label">已收藏</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-number">{{studyStats.studyDays}}</text>
+        <text class="stats-label">学习天数</text>
+      </view>
+      <view class="stats-item">
+        <text class="stats-number">{{studyStats.todayCount}}</text>
+        <text class="stats-label">今日学习</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 各书籍学习进度 -->
+  <view class="progress-card">
+    <view class="card-title">
+      <text>学习进度</text>
+    </view>
+    <view class="progress-list">
+      <view class="progress-item" wx:for="{{bookProgress}}" wx:key="id">
+        <view class="progress-header">
+          <text class="book-name">{{item.title}}</text>
+          <text class="progress-text">{{item.viewedCount}}/{{item.totalCount}}</text>
+        </view>
+        <view class="progress-bar-wrapper">
+          <view class="progress-bar">
+            <view
+              class="progress-fill"
+              style="width: {{item.progress}}%;"
+            ></view>
+          </view>
+          <text class="progress-percent">{{item.progress}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-card">
+    <view
+      class="menu-item"
+      wx:for="{{menuItems}}"
+      wx:key="id"
+      bindtap="handleMenuClick"
+      data-item="{{item}}"
+    >
+      <view class="menu-icon">
+        <text>{{item.icon}}</text>
+      </view>
+      <view class="menu-info">
+        <text class="menu-title">{{item.title}}</text>
+        <text class="menu-desc">{{item.desc}}</text>
+      </view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 其他操作 -->
+  <view class="action-card">
+    <view class="action-item" bindtap="clearStudyRecord">
+      <text class="action-text warning">清除学习记录</text>
+    </view>
+    <view class="action-item" wx:if="{{isLoggedIn}}" bindtap="handleLogout">
+      <text class="action-text logout">退出登录</text>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="footer">
+    <text class="version">设计考研题库 v1.0.0</text>
+    <text class="copyright">© 2024 助力考生上岸</text>
+  </view>
+</view>

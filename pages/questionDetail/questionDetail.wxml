@@ -1,0 +1,139 @@
+<!--pages/questionDetail/questionDetail.wxml-->
+<view class="container" wx:if="{{question}}">
+  <!-- 题目信息头部 -->
+  <view class="question-header">
+    <view class="header-tags">
+      <view class="tag type-tag">
+        <text wx:if="{{question.type === 'noun'}}">名词解释</text>
+        <text wx:elif="{{question.type === 'short'}}">简答题</text>
+        <text wx:else>论述题</text>
+      </view>
+      <view class="tag book-tag">
+        <text>{{bookInfo.title}}</text>
+      </view>
+      <view class="tag chapter-tag" wx:if="{{question.chapterName}}">
+        <text>第{{question.chapter}}章</text>
+      </view>
+    </view>
+    <view class="header-progress">
+      <text>{{currentIndex + 1}} / {{totalCount}}</text>
+    </view>
+  </view>
+
+  <!-- 题目内容 -->
+  <view class="question-section">
+    <view class="section-title">
+      <text class="title-icon">📋</text>
+      <text class="title-text">题目</text>
+    </view>
+    <view class="question-content">
+      <text>{{question.question}}</text>
+    </view>
+
+    <!-- 关键词和相关信息 -->
+    <view class="question-meta" wx:if="{{question.keywords.length > 0 || question.year || question.relatedPeople.length > 0}}">
+      <view class="meta-row" wx:if="{{question.year}}">
+        <text class="meta-label">时间：</text>
+        <text class="meta-value">{{question.year}}</text>
+      </view>
+      <view class="meta-row" wx:if="{{question.relatedPeople.length > 0}}">
+        <text class="meta-label">人物：</text>
+        <text class="meta-value">{{question.relatedPeople}}</text>
+      </view>
+      <view class="meta-row" wx:if="{{question.keywords.length > 0}}">
+        <text class="meta-label">关键词：</text>
+        <view class="keyword-tags">
+          <text class="keyword-tag" wx:for="{{question.keywords}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 答案区域 -->
+  <view class="answer-section">
+    <view class="section-header" bindtap="toggleAnswer">
+      <view class="section-title">
+        <text class="title-icon">💡</text>
+        <text class="title-text">参考答案</text>
+      </view>
+      <view class="toggle-btn">
+        <text>{{showAnswer ? '收起' : '展开'}}</text>
+        <text class="toggle-arrow {{showAnswer ? 'up' : ''}}">›</text>
+      </view>
+    </view>
+
+    <view class="answer-content {{showAnswer ? 'show' : ''}}">
+      <view class="answer-text">
+        <text>{{question.answer}}</text>
+      </view>
+      <view class="answer-actions">
+        <view class="action-btn" bindtap="copyAnswer">
+          <text class="action-icon">📋</text>
+          <text>复制答案</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 相关题目 -->
+  <view class="related-section" wx:if="{{relatedQuestions.length > 0}}">
+    <view class="section-title">
+      <text class="title-icon">🔗</text>
+      <text class="title-text">相关题目</text>
+    </view>
+    <view class="related-list">
+      <view
+        class="related-item"
+        wx:for="{{relatedQuestions}}"
+        wx:key="id"
+        bindtap="navigateToRelated"
+        data-id="{{item.id}}"
+      >
+        <view class="related-type">
+          <text wx:if="{{item.type === 'noun'}}">名词</text>
+          <text wx:elif="{{item.type === 'short'}}">简答</text>
+          <text wx:else>论述</text>
+        </view>
+        <text class="related-text">{{item.question}}</text>
+        <text class="related-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="nav-btns">
+      <view
+        class="nav-btn {{!prevQuestion ? 'disabled' : ''}}"
+        bindtap="goPrev"
+      >
+        <text>‹ 上一题</text>
+      </view>
+      <view
+        class="nav-btn {{!nextQuestion ? 'disabled' : ''}}"
+        bindtap="goNext"
+      >
+        <text>下一题 ›</text>
+      </view>
+    </view>
+    <view class="action-btns">
+      <view
+        class="collect-btn {{isCollected ? 'collected' : ''}}"
+        bindtap="toggleCollection"
+      >
+        <text>{{isCollected ? '★ 已收藏' : '☆ 收藏'}}</text>
+      </view>
+      <button wx:if="{{isLoggedIn}}" class="share-btn" open-type="share">
+        <text>↗ 分享</text>
+      </button>
+      <view wx:else class="share-btn" bindtap="handleShare">
+        <text>↗ 分享</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 加载状态 -->
+<view class="loading-state" wx:if="{{!question}}">
+  <text>加载中...</text>
+</view>

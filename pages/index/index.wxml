@@ -1,0 +1,103 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部区域 -->
+  <view class="header">
+    <view class="header-content">
+      <view class="greeting-section">
+        <text class="greeting">{{greeting}}</text>
+        <text class="sub-greeting">今日已学习 {{studyStats.todayCount}} 道题</text>
+      </view>
+      <view class="search-btn" bindtap="navigateToSearch">
+        <text class="search-icon">🔍</text>
+        <text class="search-text">搜索题目</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 学习统计卡片 -->
+  <view class="stats-card">
+    <view class="stats-item">
+      <text class="stats-number">{{studyStats.totalQuestions}}</text>
+      <text class="stats-label">总题目</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-number">{{studyStats.completedQuestions}}</text>
+      <text class="stats-label">已学习</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-number">{{studyStats.collectedCount}}</text>
+      <text class="stats-label">已收藏</text>
+    </view>
+  </view>
+
+  <!-- 书籍选择区域 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">教材题库</text>
+      <text class="section-subtitle">选择参考书开始学习</text>
+    </view>
+    
+    <view class="books-grid">
+      <view 
+        class="book-card" 
+        wx:for="{{books}}" 
+        wx:key="id"
+        bindtap="navigateToBook"
+        data-book-id="{{item.id}}"
+        style="background: linear-gradient(135deg, {{item.color}} 0%, {{item.color}}CC 100%);"
+      >
+        <view class="book-info">
+          <text class="book-title">《{{item.title}}》</text>
+          <text class="book-author">{{item.author}} {{item.year ? '(' + item.year + ')' : ''}}</text>
+          <text class="book-desc">{{item.description}}</text>
+        </view>
+        <view class="book-stats">
+          <text class="book-count">{{item.questionCount}} 道题</text>
+          <view class="book-arrow">→</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 每日一题 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">每日一题</text>
+      <text class="section-subtitle">坚持打卡，稳步提升</text>
+    </view>
+    
+    <view class="daily-card" wx:if="{{dailyQuestion}}">
+      <view class="daily-header">
+        <view class="daily-tag">
+          <text wx:if="{{dailyQuestion.type === 'noun'}}">名词解释</text>
+          <text wx:elif="{{dailyQuestion.type === 'short'}}">简答题</text>
+          <text wx:else>论述题</text>
+        </view>
+        <text class="daily-book">{{dailyQuestion.bookTitle}}</text>
+      </view>
+      
+      <view class="daily-question">
+        <text>{{dailyQuestion.question}}</text>
+      </view>
+      
+      <view class="daily-answer" wx:if="{{showDailyAnswer}}">
+        <text class="answer-label">参考答案：</text>
+        <text class="answer-content">{{dailyQuestion.answer}}</text>
+      </view>
+      
+      <view class="daily-actions">
+        <view class="action-btn" bindtap="toggleDailyAnswer">
+          <text>{{showDailyAnswer ? '收起答案' : '查看答案'}}</text>
+        </view>
+        <view class="action-btn primary" bindtap="navigateToDailyQuestion">
+          <text>查看详情</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部安全区域 -->
+  <view class="safe-area-bottom"></view>
+</view>

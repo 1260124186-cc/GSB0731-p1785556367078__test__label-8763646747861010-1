@@ -1,0 +1,299 @@
+/* pages/profile/profile.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #F8F9FA;
+}
+
+/* 用户信息卡片 */
+.user-card {
+  background: linear-gradient(135deg, #1E3A5F 0%, #2C5282 100%);
+  padding: 50rpx 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.3);
+  margin-right: 24rpx;
+}
+
+.avatar-placeholder {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 24rpx;
+  font-size: 50rpx;
+}
+
+.user-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.nickname {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 8rpx;
+}
+
+.user-tag {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 4rpx 16rpx;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20rpx;
+  display: inline-block;
+}
+
+/* 统计卡片 */
+.stats-card {
+  background: #ffffff;
+  margin: 0 20rpx 20rpx;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  margin-top: -30rpx;
+}
+
+.stats-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20rpx;
+}
+
+.stats-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stats-number {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #1E3A5F;
+  margin-bottom: 8rpx;
+}
+
+.stats-label {
+  font-size: 22rpx;
+  color: #999999;
+}
+
+/* 进度卡片 */
+.progress-card {
+  background: #ffffff;
+  margin: 0 20rpx 20rpx;
+  padding: 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.card-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+}
+
+.card-title::before {
+  content: '';
+  width: 6rpx;
+  height: 32rpx;
+  background: linear-gradient(180deg, #1E3A5F 0%, #2C5282 100%);
+  border-radius: 3rpx;
+  margin-right: 12rpx;
+}
+
+.progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.progress-item {
+  background: linear-gradient(135deg, #FAFBFC 0%, #F5F7FA 100%);
+  border-radius: 12rpx;
+  padding: 20rpx;
+  border: 1rpx solid #EBEEF5;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.book-name {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+.progress-text {
+  font-size: 24rpx;
+  color: #1E3A5F;
+  font-weight: 500;
+  background: rgba(30, 58, 95, 0.1);
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+}
+
+.progress-bar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 20rpx;
+  background: #E8ECF0;
+  border-radius: 10rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 10rpx;
+  transition: width 0.3s ease;
+  background: linear-gradient(90deg, #1E3A5F 0%, #3D6B99 100%);
+}
+
+.progress-percent {
+  font-size: 28rpx;
+  color: #1E3A5F;
+  font-weight: 600;
+  min-width: 80rpx;
+  text-align: right;
+}
+
+/* 菜单卡片 */
+.menu-card {
+  background: #ffffff;
+  margin: 0 20rpx 20rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #F0F0F0;
+  transition: background-color 0.2s;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:active {
+  background-color: #F8F9FA;
+}
+
+.menu-icon {
+  width: 60rpx;
+  height: 60rpx;
+  background: #F5F5F5;
+  border-radius: 16rpx;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 20rpx;
+  font-size: 32rpx;
+}
+
+.menu-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-title {
+  font-size: 30rpx;
+  color: #333333;
+  margin-bottom: 4rpx;
+}
+
+.menu-desc {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #CCCCCC;
+}
+
+/* 操作卡片 */
+.action-card {
+  background: #ffffff;
+  margin: 0 20rpx 20rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.action-item {
+  padding: 30rpx;
+  text-align: center;
+}
+
+.action-text {
+  font-size: 28rpx;
+  color: #666666;
+}
+
+.action-text.warning {
+  color: #FF4D4F;
+}
+
+.action-text.logout {
+  color: #666666;
+}
+
+.action-item + .action-item {
+  border-top: 1rpx solid #F0F0F0;
+}
+
+/* 底部信息 */
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40rpx;
+}
+
+.version {
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 8rpx;
+}
+
+.copyright {
+  font-size: 22rpx;
+  color: #CCCCCC;
+}

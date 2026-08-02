@@ -1,0 +1,148 @@
+<!--pages/search/search.wxml-->
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-header">
+    <view class="search-box">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="search-input"
+        placeholder="搜索题目、关键词、人物..."
+        value="{{keyword}}"
+        bindinput="onInputChange"
+        bindconfirm="doSearch"
+        confirm-type="search"
+      />
+      <text class="clear-icon" wx:if="{{keyword}}" bindtap="clearInput">✕</text>
+    </view>
+    <view class="search-btn" bindtap="doSearch">
+      <text>搜索</text>
+    </view>
+  </view>
+
+  <!-- 筛选条件（搜索后显示） -->
+  <view class="filter-section" wx:if="{{hasSearched}}">
+    <scroll-view class="filter-scroll" scroll-x>
+      <view class="filter-row">
+        <view 
+          class="filter-tag {{currentBookFilter === item.id ? 'active' : ''}}"
+          wx:for="{{bookFilters}}"
+          wx:key="id"
+          bindtap="switchBookFilter"
+          data-filter="{{item.id}}"
+        >
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+    <scroll-view class="filter-scroll" scroll-x>
+      <view class="filter-row">
+        <view 
+          class="filter-tag {{currentTypeFilter === item.id ? 'active' : ''}}"
+          wx:for="{{typeFilters}}"
+          wx:key="id"
+          bindtap="switchTypeFilter"
+          data-filter="{{item.id}}"
+        >
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="results-section" wx:if="{{hasSearched}}">
+    <view class="results-header">
+      <text>找到 {{searchResults.length}} 个结果</text>
+    </view>
+
+    <!-- 加载中 -->
+    <view class="loading" wx:if="{{isSearching}}">
+      <text>搜索中...</text>
+    </view>
+
+    <!-- 搜索结果列表 -->
+    <view class="results-list" wx:if="{{!isSearching && searchResults.length > 0}}">
+      <view 
+        class="result-card"
+        wx:for="{{searchResults}}"
+        wx:key="id"
+        bindtap="navigateToDetail"
+        data-id="{{item.id}}"
+      >
+        <view class="result-header">
+          <view class="result-tags">
+            <view class="tag type-tag">
+              <text wx:if="{{item.type === 'noun'}}">名词解释</text>
+              <text wx:elif="{{item.type === 'short'}}">简答题</text>
+              <text wx:else>论述题</text>
+            </view>
+            <view class="tag book-tag">
+              <text>{{item.bookTitle}}</text>
+            </view>
+          </view>
+          <view 
+            class="collect-btn {{item.isCollected ? 'collected' : ''}}"
+            catchtap="toggleCollection"
+            data-id="{{item.id}}"
+            data-index="{{index}}"
+          >
+            <text>{{item.isCollected ? '★' : '☆'}}</text>
+          </view>
+        </view>
+        <view class="result-content">
+          <text>{{item.question}}</text>
+        </view>
+        <view class="result-keywords" wx:if="{{item.keywords.length > 0}}">
+          <text class="keyword" wx:for="{{item.keywords}}" wx:for-item="kw" wx:key="*this">{{kw}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 无结果 -->
+    <view class="empty-state" wx:if="{{!isSearching && searchResults.length === 0}}">
+      <text class="empty-icon">🔍</text>
+      <text class="empty-text">未找到相关题目</text>
+      <text class="empty-hint">试试其他关键词</text>
+    </view>
+  </view>
+
+  <!-- 搜索前显示内容 -->
+  <view class="pre-search" wx:if="{{!hasSearched}}">
+    <!-- 搜索历史 -->
+    <view class="history-section" wx:if="{{searchHistory.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">搜索历史</text>
+        <text class="clear-btn" bindtap="clearHistory">清空</text>
+      </view>
+      <view class="tag-list">
+        <view 
+          class="history-tag"
+          wx:for="{{searchHistory}}"
+          wx:key="*this"
+          bindtap="onHistoryTap"
+          data-keyword="{{item}}"
+        >
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 热门搜索 -->
+    <view class="hot-section">
+      <view class="section-header">
+        <text class="section-title">热门搜索</text>
+      </view>
+      <view class="tag-list">
+        <view 
+          class="hot-tag"
+          wx:for="{{hotKeywords}}"
+          wx:key="*this"
+          bindtap="onHotKeywordTap"
+          data-keyword="{{item}}"
+        >
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

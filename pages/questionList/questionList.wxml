@@ -1,0 +1,88 @@
+<!--pages/questionList/questionList.wxml-->
+<view class="container">
+  <!-- 顶部统计 -->
+  <view class="stats-bar">
+    <text class="stats-text">共 {{filteredQuestions.length}} 道题目</text>
+  </view>
+
+  <!-- 筛选标签 -->
+  <view class="filter-bar">
+    <view 
+      class="filter-item {{currentFilter === item.id ? 'active' : ''}}"
+      wx:for="{{filterOptions}}"
+      wx:key="id"
+      bindtap="switchFilter"
+      data-filter="{{item.id}}"
+    >
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 题目列表 -->
+  <view class="question-list">
+    <view 
+      class="question-card {{item.isViewed ? 'viewed' : ''}}"
+      wx:for="{{displayQuestions}}"
+      wx:key="id"
+      bindtap="navigateToDetail"
+      data-id="{{item.id}}"
+      data-index="{{index}}"
+    >
+      <view class="question-header">
+        <view class="question-tags">
+          <view class="tag type-tag">
+            <text wx:if="{{item.type === 'noun'}}">名词解释</text>
+            <text wx:elif="{{item.type === 'short'}}">简答题</text>
+            <text wx:else>论述题</text>
+          </view>
+          <view class="tag chapter-tag" wx:if="{{item.chapterName}}">
+            <text>第{{item.chapter}}章</text>
+          </view>
+          <view class="tag viewed-tag" wx:if="{{item.isViewed}}">
+            <text>已学习</text>
+          </view>
+        </view>
+        <view 
+          class="collect-btn {{item.isCollected ? 'collected' : ''}}"
+          catchtap="toggleCollection"
+          data-id="{{item.id}}"
+          data-index="{{index}}"
+        >
+          <text>{{item.isCollected ? '★' : '☆'}}</text>
+        </view>
+      </view>
+
+      <view class="question-content">
+        <text class="question-text">{{item.question}}</text>
+      </view>
+
+      <view class="question-footer">
+        <view class="question-meta">
+          <text class="meta-item" wx:if="{{item.year}}">{{item.year}}</text>
+          <text class="meta-item" wx:if="{{item.examFrequency >= 3}}">高频考点</text>
+        </view>
+        <view class="view-detail">
+          <text>查看答案 ›</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="loading-more" wx:if="{{isLoading}}">
+      <text>加载中...</text>
+    </view>
+
+    <!-- 没有更多 -->
+    <view class="no-more" wx:if="{{!hasMore && displayQuestions.length > 0}}">
+      <text>— 已加载全部 —</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{!isLoading && displayQuestions.length === 0}}">
+      <text class="empty-icon">📭</text>
+      <text class="empty-text">暂无题目</text>
+      <text class="empty-hint" wx:if="{{currentFilter === 'collected'}}">收藏的题目会显示在这里</text>
+      <text class="empty-hint" wx:elif="{{currentFilter === 'unread'}}">所有题目都已学习完成</text>
+    </view>
+  </view>
+</view>
